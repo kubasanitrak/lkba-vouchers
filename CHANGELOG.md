@@ -1,5 +1,43 @@
 # Changelog
 
+## [0.2.7] — 2026-11-15
+
+### Fixed
+
+- Payment tiles: `display:flex` no longer overrides `[hidden]`.
+- Offer Comgate in chooser when company has it enabled (credentials still required at gateway start).
+- Tile click explicitly checks radio + moves `.is-selected`.
+
+## [0.2.6] — 2026-11-15
+
+### Fixed
+
+- Payment tiles: selected state sticks after click (`.is-selected` + `:has(:checked)` / `:checked` styles; JS syncs class on change).
+
+## [0.2.5] — 2026-11-15
+
+### Changed
+
+- Voucher payment chooser: swipe slider replaced with tile radios (Bankovní převod / Platební karta); still POSTs `lkba_payment_method` (`bank_transfer` / `comgate`). Icons in `public/assets/payment/`.
+
+## [0.2.4] — 2026-11-11
+
+### Fixed
+
+- Payment swipe: reliably update `p.lkba-voucher-form__pay-status` on change/input/init.
+
+## [0.2.3] — 2026-11-11
+
+### Fixed
+
+- Payment swipe: labels get `.active` / `.inactive` on change + init; status text updates.
+
+## [0.2.2] — 2026-11-11
+
+### Changed
+
+- Payment chooser: legacy swipe slider (`Převodem` / `Kartou`) when both bank + card allowed; still POSTs `lkba_payment_method`.
+
 ## [0.2.1] — 2026-10-30
 
 ### Changed
