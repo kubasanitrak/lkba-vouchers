@@ -26,9 +26,10 @@ $d_entries = isset($draft['entries']) ? (int) $draft['entries'] : 1;
 $d_all     = !empty($draft['all_lessons']);
 $d_inv     = isset($draft['invoice']) && is_array($draft['invoice']) ? $draft['invoice'] : array();
 $has_inv   = trim(($d_inv['company_name'] ?? '') . ($d_inv['street'] ?? '') . ($d_inv['ic'] ?? '')) !== '';
-$d_method  = isset($draft['payment_method']) ? sanitize_key($draft['payment_method']) : ($methods[0] ?? 'bank_transfer');
+$default_method = in_array('bank_transfer', $methods, true) ? 'bank_transfer' : ($methods[0] ?? 'bank_transfer');
+$d_method       = isset($draft['payment_method']) ? sanitize_key($draft['payment_method']) : $default_method;
 if (!in_array($d_method, $methods, true)) {
-    $d_method = $methods[0] ?? 'bank_transfer';
+    $d_method = $default_method;
 }
 $tiers_json = wp_json_encode($tiers);
 $gift_open  = $d_gift !== '';
@@ -78,8 +79,7 @@ $gift_open  = $d_gift !== '';
                         <div class="signup-form--inner_row mar-B-0">
                             <p class="plain taC">
                                 <?php echo esc_html__('Počet lekcí', 'lkba-vouchers'); ?>
-                                (<span id="lkba_entries_hint" class="lkba-voucher-form__allowed"></span>
-                                (<span id="lkba_total_display" class="lkba-voucher-form__total">—</span>
+                                (<span id="lkba_entries_hint" class="lkba-voucher-form__allowed"></span>)<span id="lkba_total_display" class="lkba-voucher-form__total" hidden aria-hidden="true"></span>
                             </p>
                         </div>
                         <div class="signup-form--inner_row mar-B lkba-voucher-form__qty">
