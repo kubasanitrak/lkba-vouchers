@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.11] — 2026-12-31
+
+- Fix keyboard selection of the payment method.
+- Offer card only when Comgate has credentials; bank transfer is the default.
+- Cancel the order when the gateway cannot be opened.
+
 ## [0.2.10] — 2026-11-22
 
 ### Changed

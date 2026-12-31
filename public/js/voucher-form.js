@@ -172,6 +172,8 @@
       if (!tile || payTiles.hidden) return;
       var input = tile.querySelector('.lkba-pay-tile__input');
       if (!input || input.disabled) return;
+      // Keyboard selection clicks the radio itself; let the browser handle it.
+      if (e.target === input) return;
       e.preventDefault();
       var all = payTiles.querySelectorAll('.lkba-pay-tile__input');
       for (var j = 0; j < all.length; j++) {

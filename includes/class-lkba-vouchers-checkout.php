@@ -111,7 +111,12 @@ class LKBA_Vouchers_Checkout {
 
         if ($method === 'comgate') {
             $card = LKBA_Payments_Gateway::start_comgate($context);
-            if (!empty($card['error'])) {
+            if (!empty($card['error']) || empty($card['redirect'])) {
+                // The customer never reached the gateway — do not leave an open order.
+                LKBA_Vouchers_Orders::update($order_id, array(
+                    'status'         => 'cancelled',
+                    'payment_status' => 'failed',
+                ));
                 $this->redirect_with($redirect_base, array(
                     'lkba_voucher' => 'error',
                     'msg'          => 'comgate',
@@ -127,11 +132,8 @@ class LKBA_Vouchers_Checkout {
             $order = LKBA_Vouchers_Orders::get($order_id);
             LKBA_Vouchers_Emails::send_order($order, '');
             LKBA_Vouchers_Session::clear_draft();
-            if (!empty($card['redirect'])) {
-                wp_redirect($card['redirect']); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
-                exit;
-            }
-            $this->redirect_with($redirect_base, array('lkba_voucher' => 'error', 'msg' => 'comgate'));
+            wp_redirect($card['redirect']); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
+            exit;
         }
 
         $bank = LKBA_Payments_Gateway::start_bank_transfer($context);

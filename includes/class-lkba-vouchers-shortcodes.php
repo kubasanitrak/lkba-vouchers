@@ -146,7 +146,7 @@ class LKBA_Vouchers_Shortcodes {
             'invalid_value'   => __('Neplatná hodnota lekce.', 'lkba-vouchers'),
             'invalid_entries' => __('Neplatný počet lekcí pro zvolenou hodnotu.', 'lkba-vouchers'),
             'fakturoid'       => __('Objednávka vznikla, ale proforma se nepodařila. Napište na podporu.', 'lkba-vouchers'),
-            'comgate'         => __('Objednávka vznikla, ale přesměrování na platební bránu selhalo.', 'lkba-vouchers'),
+            'comgate'         => __('Platební bránu se nepodařilo otevřít, objednávka nevznikla. Zkuste to znovu nebo zvolte bankovní převod.', 'lkba-vouchers'),
             'create'          => __('Objednávku se nepodařilo vytvořit.', 'lkba-vouchers'),
         );
         return $map[$code] ?? __('Objednávku se nepodařilo odeslat.', 'lkba-vouchers');
